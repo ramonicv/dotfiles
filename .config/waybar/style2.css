@@ -1,0 +1,207 @@
+@keyframes blink-warning {
+    70% { color: @light; }
+    to { color: @light; background-color: @warning; }
+}
+
+@keyframes blink-critical {
+    70% { color: @light; }
+    to { color: @light; background-color: @critical; }
+}
+
+/* Core colors */
+@define-color bg #282828;
+@define-color bgalt #282828;
+@define-color light #D8DEE9;
+@define-color warning #ebcb8b;
+@define-color critical #BF616A;
+@define-color bluetint #448488;
+@define-color bluelight #83a597;
+@define-color magenta-dark #b16185;
+@define-color font_gruv_normal #ebdbb2;
+@define-color font_gruv_faded #a89985;
+@define-color font_dark_alternative #655b53;
+
+/* Base styles */
+* {
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+#waybar {
+    background: @bg;
+    color: @light;
+    font-family: "DM Mono", "Font Awesome 5 Pro";
+    font-size: 10pt;
+    font-weight: 500;
+	margin: 6px 6px 0 6px;  /* top right bottom left */
+    border-radius: 12px;
+	border: solid;
+	border-color: @font_dark_alternative;
+	border-width: 2px;
+	padding: 2px;
+}
+
+/* Common module styles */
+#battery,
+#clock,
+#cpu,
+#memory,
+#network,
+#temperature,
+#custom-layout,
+#custom-alsa,
+#custom-pacman,
+#custom-weather,
+#custom-gpu,
+#custom-playerctl,
+#tray,
+#backlight,
+#language,
+#custom-cpugovernor,
+#custom-scratchpad-indicator,
+#idle_inhibitor {
+    padding: 0px 8px;
+    color: @font_gruv_normal;
+    background: @bg;
+	margin: 2px;
+}
+
+/* Separator */
+#custom-separator-bar {
+    color: @font_gruv_faded;
+    font-size: 12pt;
+    padding: 0 6px;
+}
+
+/* Animation states */
+#mode,
+#memory,
+#temperature,
+#cpu,
+#battery {
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* Critical states */
+#memory.critical,
+#cpu.critical,
+#temperature.critical,
+#battery.critical {
+    color: @critical;
+}
+
+#mode,
+#memory.critical,
+#temperature.critical,
+#battery.critical.discharging {
+    animation-name: blink-critical;
+    animation-duration: 2s;
+}
+
+/* Warnings */
+#network.disconnected,
+#memory.warning,
+#cpu.warning,
+#temperature.warning,
+#battery.warning {
+    background: @warning;
+    color: #272727;
+}
+
+#battery.warning.discharging {
+    animation-name: blink-warning;
+    animation-duration: 3s;
+}
+
+/* Workspaces */
+#workspaces {
+    margin-left: 5px;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    margin: 4px 0px;
+    background: transparent;
+    color: @font_gruv_normal;
+    border-radius: 8px;
+}
+
+#workspaces button.hover {
+	background: @font_gruv_normal;
+	color: @font_dark_alternative;
+}
+
+#workspaces button.active {
+    font-weight: bolder;
+    background: @font_gruv_normal;
+    color: @font_dark_alternative;
+}
+
+#workspaces button.urgent {
+    color: #c9545d;
+}
+
+/* Module-specific styles */
+#clock {
+    margin-right: 12px;
+}
+
+#cpu.critical {
+    color: #272727;
+    background: @critical;
+}
+
+#temperature.critical {
+    background: @critical;
+}
+
+#pulseaudio {
+    padding-right: 15px;
+}
+
+#pulseaudio.muted {
+    color: #fb4833;
+}
+
+#network {
+    color: @font_gruv_faded;
+}
+
+#memory {
+    padding-right: 0;
+}
+
+#idle_inhibitor {
+    background: @font_dark_alternative;
+}
+
+#custom-playerctl {
+    font-size: 0.9em;
+}
+
+#custom-playerctl.paused {
+    color: @font_dark_alternative;
+}
+
+#tray {
+    padding-right: 7px;
+}
+
+#tray menu {
+    background: @bg;
+    border: 1px solid @bluetint;
+    border-radius: 4px;
+}
+
+#custom-scratchpad-indicator {
+    background: @bluetint;
+}
+
+#custom-pacman {
+    background: @bluetint;
+}
